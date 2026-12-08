@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Shoriful Islam</title><desc id="desc">Full-stack PHP Laravel developer and software engineer.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1220"/><stop offset="1" stop-color="#172b42"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ff5145"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#94a3b8" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="318" rx="22" fill="url(#bg)" stroke="#334155"/>
+  <rect x="1" y="1" width="1198" height="318" rx="22" fill="url(#grid)"/>
+  <path d="M26 290H1174" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Verdana,Arial,sans-serif">
+    <text x="56" y="61" fill="#67e8f9" font-size="17" font-weight="600" letter-spacing="3">HELLO, WORLD.</text>
+    <text x="52" y="132" fill="#f8fafc" font-size="58" font-weight="700">Shoriful Islam</text>
+    <text x="56" y="179" fill="#ff746a" font-size="25" font-weight="600">Full-Stack PHP Laravel Developer</text>
+    <text x="56" y="214" fill="#cbd5e1" font-size="17">Software Engineer  /  Web Applications  /  REST APIs</text>
+    <g font-size="14" font-weight="600" fill="#cbd5e1">
+      <rect x="56" y="237" width="112" height="32" rx="8" fill="#263449"/><text x="112" y="258" text-anchor="middle">Laravel</text>
+      <rect x="180" y="237" width="82" height="32" rx="8" fill="#263449"/><text x="221" y="258" text-anchor="middle">PHP</text>
+      <rect x="274" y="237" width="102" height="32" rx="8" fill="#263449"/><text x="325" y="258" text-anchor="middle">MySQL</text>
+      <rect x="388" y="237" width="132" height="32" rx="8" fill="#263449"/><text x="454" y="258" text-anchor="middle">JavaScript</text>
+    </g>
+  </g>
+  <g transform="translate(778 56)">
+    <rect width="364" height="211" rx="15" fill="#0d1727" stroke="#3b5067"/>
+    <path d="M0 35H364" stroke="#3b5067"/>
+    <circle cx="20" cy="18" r="5" fill="#ff746a"/><circle cx="38" cy="18" r="5" fill="#fbbf24"/><circle cx="56" cy="18" r="5" fill="#34d399"/>
+    <g font-family="Consolas,monospace" font-size="16">
+      <text x="20" y="66" fill="#ff746a">&lt;?php</text>
+      <text x="20" y="95" fill="#67e8f9">$developer <tspan fill="#e2e8f0">= [</tspan></text>
+      <text x="36" y="123" fill="#cbd5e1">'focus' <tspan fill="#67e8f9">=&gt;</tspan> <tspan fill="#86efac">'Clean code',</tspan></text>
+      <text x="36" y="151" fill="#cbd5e1">'mindset' <tspan fill="#67e8f9">=&gt;</tspan> <tspan fill="#86efac">'Keep learning'</tspan></text>
+      <text x="20" y="179" fill="#e2e8f0">];</text>
+    </g>
+  </g>
+</svg>
