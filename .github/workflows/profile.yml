@@ -1,0 +1,77 @@
+name: Update profile analytics
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/profile.yml'
+      - '.github/scripts/activity.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-analytics
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Generate statistics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: 'username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&bg_color=0F172A&title_color=67E8F9&text_color=E2E8F0&icon_color=FF746A&border_color=334155'
+          path: profile/stats.svg
+          token: ${{ github.token }}
+          fail_on_error: true
+
+      - name: Generate language card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: 'username=${{ github.repository_owner }}&layout=compact&langs_count=6&bg_color=0F172A&title_color=67E8F9&text_color=E2E8F0&border_color=334155'
+          path: profile/top-langs.svg
+          token: ${{ github.token }}
+          fail_on_error: true
+
+      - name: Generate streak
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: 'user=${{ github.repository_owner }}&theme=dark&background=0F172A&border=334155&stroke=334155&ring=22D3EE&fire=FF746A&currStreakLabel=67E8F9&sideLabels=CBD5E1&dates=94A3B8&disable_animations=true'
+          path: profile/streak.svg
+          token: ${{ github.token }}
+
+      - name: Generate 31-day activity graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: python3 .github/scripts/activity.py
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ github.token }}
+          outputs: |
+            profile/snake-light.svg?palette=github-light&color_snake=#0891b2
+            profile/snake-dark.svg?palette=github-dark&color_snake=#22d3ee
+
+      - name: Save generated SVGs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add profile/*.svg
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git commit -m 'chore: update profile analytics'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
