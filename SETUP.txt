@@ -1,0 +1,21 @@
+SHORIFUL ISLAM — GITHUB PROFILE SETUP
+
+1. Open or clone https://github.com/shoriful-islamm/shoriful-islamm
+2. Copy the contents of this package into the root of that repository. Keep the
+   .github, assets and profile directories intact. SETUP.txt is optional.
+   Keep any other existing files you want, such as programer.gif.
+3. Review README.md: verify employer, dates, experience and social links.
+4. Commit and push to the default branch. Make sure GitHub Actions is enabled.
+5. Open Actions > Update profile analytics > Run workflow > select default branch.
+   The first push also triggers the workflow if its file changes.
+6. On success the workflow commits actual stats, streak, graph and snake SVGs.
+   It runs daily at 03:23 UTC (09:23 Bangladesh time), subject to GitHub scheduling.
+7. If a permission error occurs, review Settings > Actions > General and branch
+   protection. The workflow requests contents: write; no PAT is needed for
+   default public statistics. Organization or branch policy can block pushes.
+8. Private repository language and other details are not fetched by default.
+   The contribution calendar may include anonymized private activity depending
+   on your profile settings. Do not commit a personal access token.
+
+The initial SVGs are labeled placeholders, not actual statistics. Replace them
+only through a successful workflow run. Existing files on GitHub were not changed.
